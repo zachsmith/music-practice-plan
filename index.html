@@ -31,14 +31,30 @@ code { font-size: .9em; background: var(--refl); padding: .05rem .3rem; border-r
 del { color: var(--muted); }
 .refl { background: var(--refl); border-radius: 8px; padding: .2rem 1rem .6rem; margin-top: 1.6rem; }
 .refl h4 { margin-top: 1rem; border: 0; padding: 0; }
+h3, h4 { scroll-margin-top: 1rem; }
+.cal { width: 15.5rem; margin: 1.2rem 0 .5rem; padding: .6rem .7rem; border: 1px solid var(--rule);
+  border-radius: 8px; font-size: .85rem; background: var(--card); }
+.cal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: .4rem; }
+.cal-head span { font-weight: 600; }
+.cal button { background: none; border: 0; color: var(--muted); cursor: pointer; font: inherit;
+  padding: .1rem .35rem; border-radius: 4px; }
+.cal button:hover { color: var(--accent); background: var(--refl); }
+.cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; text-align: center; }
+.cal-grid .dow { color: var(--muted); font-size: .72rem; padding-bottom: .15rem; }
+.cal-grid span, .cal-grid a { display: block; padding: .2rem 0; border-radius: 4px; }
+.cal-grid span.day { color: var(--muted); opacity: .5; }
+.cal-grid a { color: var(--fg); text-decoration: none; font-weight: 600; background: var(--refl); }
+.cal-grid a:hover { color: var(--accent); outline: 1px solid var(--accent); }
+.cal-grid .today { box-shadow: inset 0 0 0 1px var(--accent); }
 </style>
 </head>
 <body>
 <main>
 <h1 id="practice-plans">Practice Plans</h1>
 <p><a href="https://docs.google.com/document/d/1jxMr3QsooRnDr5VLqhKYuKndI9XX_ArjQiymFJi-JUM/edit" target="_blank" rel="noopener">Music Goals</a> · <a href="https://docs.google.com/document/d/1InYBzh89K_34OKeu458v5GJWUzknmiwtNb9W9k1EUks/edit" target="_blank" rel="noopener">Tune List</a></p>
+<nav class="cal" id="cal" aria-label="Calendar"></nav>
 <h2 id="2026">2026</h2>
-<h3 id="week-of-dec-7-black-mountain-rag-evening-prayer-blues-boston-boy-improv">Week of Dec 7 — Black Mountain Rag, Evening Prayer Blues · Boston Boy improv</h3>
+<h3 id="w-2026-12-07">Week of Dec 7 — Black Mountain Rag, Evening Prayer Blues · Boston Boy improv</h3>
 <p>Winter Fiddle Tune Project tunes plus Mandolin Meditations Week 2 (sheets arrive Tue, so MM Wk 2 blocks start Wed; MM links to be added). Boston Boy and Sally Ann moved to Repertoire (57). No jams. First week of the improv pipeline: last week's Winter tune (Boston Boy) becomes this week's improv target, using McGann's process (<a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/December%207?preview=Build%20Your%20Own%20Flatpicking%20Language%20%28Flatpicking%20Podcast%2C%202026-11-26%29.md" target="_blank" rel="noopener">podcast note</a>).</p>
 <h4 id="goals">Goals</h4>
 <ol>
@@ -49,44 +65,44 @@ del { color: var(--muted); }
 <li>MM Week 2 (from Wed): each exercise at least once; the tune comes after the Winter tunes</li>
 </ol>
 <p><strong>Music Goals advanced:</strong> Winter Fiddle Tune Project · 100 tunes by Jun 2027 · 1st-position arpeggios (Feb 2027) · Jolliff course (triads = lesson 2) · 5 days/week logged · Every repertoire tune once per 4 weeks</p>
-<h4 id="mon-dec-7">Mon Dec 7</h4>
+<h4 id="d-2026-12-07">Mon Dec 7</h4>
 <ol>
 <li>Technique 10: MM Wk 1 sheet of choice (<a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/November%2030?preview=Scale%20Exercise%20I%20%28Morning%20Mando%20Meditations%29%20-%20Score.pdf" target="_blank" rel="noopener">Scale</a> · <a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/December%207?preview=Picking%20Exercise%20I%20%28Morning%20Mando%20Meditations%29%20-%20Score.pdf" target="_blank" rel="noopener">Picking</a> · <a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/December%207?preview=Double%20Stop%20Exercise%20I%20%28Morning%20Mando%20Meditations%29%20-%20Score.pdf" target="_blank" rel="noopener">Double Stop</a>)</li>
 <li>Ear 20: Evening Prayer Blues, A part (<a href="https://youtu.be/R7iFp5IyvKM" target="_blank" rel="noopener">recording</a>)</li>
 <li>Ear 30: Black Mountain Rag, parts that aren't solid yet (<a href="https://youtu.be/CE--L4_BOzY" target="_blank" rel="noopener">recording</a>) (<a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/December%207?preview=Black%20Mountain%20Rag.pdf" target="_blank" rel="noopener">sheet</a>)</li>
 </ol>
-<h4 id="tue-dec-8">Tue Dec 8</h4>
+<h4 id="d-2026-12-08">Tue Dec 8</h4>
 <ol>
 <li>Technique 10: MM Wk 1 sheet of choice (<a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/November%2030?preview=Scale%20Exercise%20I%20%28Morning%20Mando%20Meditations%29%20-%20Score.pdf" target="_blank" rel="noopener">Scale</a> · <a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/December%207?preview=Picking%20Exercise%20I%20%28Morning%20Mando%20Meditations%29%20-%20Score.pdf" target="_blank" rel="noopener">Picking</a> · <a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/December%207?preview=Double%20Stop%20Exercise%20I%20%28Morning%20Mando%20Meditations%29%20-%20Score.pdf" target="_blank" rel="noopener">Double Stop</a>)</li>
 <li>Ear 20: Evening Prayer Blues, B part (<a href="https://youtu.be/R7iFp5IyvKM" target="_blank" rel="noopener">recording</a>)</li>
 <li>Theory 30: Boston Boy analysis — form and phrase lengths; changes by ear, as numbers; each phrase's target point; play rhythm through the changes (<a href="https://youtu.be/IgCpLOfXmLQ" target="_blank" rel="noopener">recording</a>) (<a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/December%207?preview=Boston_Boy_Tab.pdf" target="_blank" rel="noopener">tab</a>)</li>
 </ol>
-<h4 id="wed-dec-9">Wed Dec 9</h4>
+<h4 id="d-2026-12-09">Wed Dec 9</h4>
 <ol>
 <li>Technique 10: MM Picking Exercise (Wk 2)</li>
 <li>Ear 40: Black Mountain Rag, then Evening Prayer Blues play-along (<a href="https://youtu.be/CE--L4_BOzY" target="_blank" rel="noopener">BMR</a>) (<a href="https://youtu.be/R7iFp5IyvKM" target="_blank" rel="noopener">EPB</a>)</li>
 <li>Theory 10: <a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/December%207?preview=1st%20Postion%20Major%20Triads%20All%20Keys.tef.pdf" target="_blank" rel="noopener">Triads</a>, all 12 — 3 clean passes at 80</li>
 <li>Lesson: Jake Howard</li>
 </ol>
-<h4 id="thu-dec-10">Thu Dec 10</h4>
+<h4 id="d-2026-12-10">Thu Dec 10</h4>
 <ol>
 <li>Technique 10: MM Scale Exercise (Wk 2)</li>
 <li>Ear 20: Evening Prayer Blues, whole tune, play along (<a href="https://youtu.be/R7iFp5IyvKM" target="_blank" rel="noopener">recording</a>)</li>
 <li>Theory 30: Boston Boy, clear space — skeleton (drop the upstroke notes, half notes over the changes), then phrase toggling (melody phrase / held target note or rest). Models: <a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/December%207?preview=St.%20Ann%27s%20Reel%2C%20Half%20Note%20Reduction%2C%20Variation.tef.pdf" target="_blank" rel="noopener">St. Anne's Half Note Reduction</a> · <a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/December%207?preview=St%20Anne%27s%20Reel%2C%20Quarter%20Note%20Reduction%2C%20Variation.tef.pdf" target="_blank" rel="noopener">Quarter Note Reduction</a> · <a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/December%207?preview=Fiddle%20Tune%20Exploration.mp4" target="_blank" rel="noopener">Fiddle Tune Exploration</a> · <a href="https://www.youtube.com/watch?v=Zygi-k3X0SE&amp;t=2243s" target="_blank" rel="noopener">podcast 37:23</a></li>
 </ol>
-<h4 id="fri-dec-11">Fri Dec 11</h4>
+<h4 id="d-2026-12-11">Fri Dec 11</h4>
 <ol>
 <li>Technique 10: MM Double Stop Exercise (Wk 2)</li>
 <li>Ear 30: MM Wk 2 tune</li>
 <li>Repertoire Review 20</li>
 </ol>
-<h4 id="sat-dec-12">Sat Dec 12</h4>
+<h4 id="d-2026-12-12">Sat Dec 12</h4>
 <ol>
 <li>Technique 10: MM Wk 2 sheet of choice</li>
 <li>Theory 10: <a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/December%207?preview=1st%20Postion%20Major%20Triads%20All%20Keys.tef.pdf" target="_blank" rel="noopener">Triads</a>, all 12 — 3 clean passes at 80</li>
 <li>Theory 40: Boston Boy, fill the space — phrase toggling with one ingredient per pass in the open phrase: (1) 1st-position triads of Boston Boy's chords, (2) scale steps, (3) chromatic approach into the target, (4) a fragment borrowed from the melody. Half/quarter notes before eighths. Record 2–3 passes, stop, listen for one thing. Models: <a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/December%207?preview=St.%20Anne%27s%20Reel%2C%20Improvisation%20Exercise.tef.pdf" target="_blank" rel="noopener">St. Anne's Improvisation Exercise</a> · <a href="https://www.youtube.com/watch?v=Zygi-k3X0SE&amp;t=2302s" target="_blank" rel="noopener">podcast 38:22</a></li>
 </ol>
-<h4 id="sun-dec-13">Sun Dec 13</h4>
+<h4 id="d-2026-12-13">Sun Dec 13</h4>
 <ol>
 <li>Technique 10: MM Wk 2 sheet of choice</li>
 <li>Ear 30: Black Mountain Rag + Evening Prayer Blues, play along (<a href="https://youtu.be/CE--L4_BOzY" target="_blank" rel="noopener">BMR</a>) (<a href="https://youtu.be/R7iFp5IyvKM" target="_blank" rel="noopener">EPB</a>)</li>
@@ -111,7 +127,7 @@ del { color: var(--muted); }
 </ul>
 </section>
 <hr />
-<h3 id="week-of-nov-30-black-mountain-rag-boston-boy-sally-ann">Week of Nov 30 — Black Mountain Rag, Boston Boy &amp; Sally Ann</h3>
+<h3 id="w-2026-11-30">Week of Nov 30 — Black Mountain Rag, Boston Boy &amp; Sally Ann</h3>
 <p>Winter Fiddle Tune Project tunes plus Mandolin Meditations (December, Week 1; first session Tue). Black's Fork, Cripple Creek and Cumberland Gap moved to Repertoire (55). Jam Sat.</p>
 <h4 id="goals_1">Goals</h4>
 <ol>
@@ -123,43 +139,43 @@ del { color: var(--muted); }
 <li>Jam Sat: take breaks on 2+ tunes you didn't call</li>
 </ol>
 <p><strong>Music Goals advanced:</strong> Winter Fiddle Tune Project · 100 fiddle tunes by June 2027 · Major &amp; minor arpeggios in 1st position (Jan 2027) · 5 days/week logged · 115 bpm (long-term)</p>
-<h4 id="mon-nov-30">Mon Nov 30</h4>
+<h4 id="d-2026-11-30">Mon Nov 30</h4>
 <ol>
 <li>Technique 20: <a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/November%2030?preview=Scale%20Exercise%20I%20%28Morning%20Mando%20Meditations%29%20-%20Score.pdf" target="_blank" rel="noopener">MM Scale Exercise I</a> (G)</li>
 <li>Ear 20: Black Mountain Rag, A part (<a href="https://youtu.be/CE--L4_BOzY" target="_blank" rel="noopener">recording</a>) (<a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/November%2030?preview=Black%20Mountain%20Rag.pdf" target="_blank" rel="noopener">sheet</a>)</li>
 <li>Ear 20: Sally Ann, A part (<a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/November%2030?preview=Sally%20Ann%20%28Morning%20Mando%20Meditations%29.pdf" target="_blank" rel="noopener">MM sheet</a>)</li>
 </ol>
-<h4 id="tue-dec-1">Tue Dec 1</h4>
+<h4 id="d-2026-12-01">Tue Dec 1</h4>
 <ol>
 <li>Technique 20: <a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/November%2030?preview=Picking%20Exercise%20I%20%28Morning%20Mando%20Meditations%29%20-%20Score.pdf" target="_blank" rel="noopener">MM Picking Exercise I</a></li>
 <li>Ear 20: Sally Ann, B part + whole tune (<a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/November%2030?preview=Sally%20Ann%20%28Morning%20Mando%20Meditations%29.pdf" target="_blank" rel="noopener">MM sheet</a>; MM video once posted)</li>
 <li>Ear 20: Black Mountain Rag, B part (<a href="https://youtu.be/CE--L4_BOzY" target="_blank" rel="noopener">recording</a>) (<a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/November%2030?preview=Black%20Mountain%20Rag.pdf" target="_blank" rel="noopener">sheet</a>)</li>
 </ol>
-<h4 id="wed-dec-2">Wed Dec 2</h4>
+<h4 id="d-2026-12-02">Wed Dec 2</h4>
 <ol>
 <li>Technique 20: <a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/November%2030?preview=Double%20Stop%20Exercise%20I%20%28Morning%20Mando%20Meditations%29%20-%20Score.pdf" target="_blank" rel="noopener">MM Double Stop Exercise I</a> (G)</li>
 <li>Ear 20: Boston Boy, A part (<a href="https://youtu.be/IgCpLOfXmLQ" target="_blank" rel="noopener">recording</a>) (<a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/November%2030?preview=Boston_Boy_Tab.pdf" target="_blank" rel="noopener">tab</a>)</li>
 <li>Theory 20: <a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/November%2030?preview=1st%20Postion%20Major%20Triads%20All%20Keys.tef.pdf" target="_blank" rel="noopener">Triads</a>, all 12 — settle at 88, short bursts at 96–104; log top clean tempo</li>
 </ol>
-<h4 id="thu-dec-3">Thu Dec 3</h4>
+<h4 id="d-2026-12-03">Thu Dec 3</h4>
 <ol>
 <li>Technique 20: <a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/November%2030?preview=Picking%20Exercise%20I%20%28Morning%20Mando%20Meditations%29%20-%20Score.pdf" target="_blank" rel="noopener">MM Picking Exercise I</a></li>
 <li>Ear 20: Boston Boy, B part (<a href="https://youtu.be/IgCpLOfXmLQ" target="_blank" rel="noopener">recording</a>) (<a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/November%2030?preview=Boston_Boy_Tab.pdf" target="_blank" rel="noopener">tab</a>)</li>
 <li>Theory 20: <a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/November%2030?preview=1st%20Postion%20Major%20Triads%20All%20Keys.tef.pdf" target="_blank" rel="noopener">Triads</a>, all 12 — log top clean tempo</li>
 </ol>
-<h4 id="fri-dec-4">Fri Dec 4</h4>
+<h4 id="d-2026-12-04">Fri Dec 4</h4>
 <ol>
 <li>Technique 20: <a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/November%2030?preview=Double%20Stop%20Exercise%20I%20%28Morning%20Mando%20Meditations%29%20-%20Score.pdf" target="_blank" rel="noopener">MM Double Stop Exercise I</a></li>
 <li>Ear 20: Black Mountain Rag + Boston Boy, whole tunes, play along (<a href="https://youtu.be/CE--L4_BOzY" target="_blank" rel="noopener">BMR</a>) (<a href="https://youtu.be/IgCpLOfXmLQ" target="_blank" rel="noopener">Boston Boy</a>)</li>
 <li>Repertoire Review 20 (include Sally Ann; lean toward likely jam tunes)</li>
 </ol>
-<h4 id="sat-dec-5-jam">Sat Dec 5 — jam</h4>
+<h4 id="d-2026-12-05">Sat Dec 5 — jam</h4>
 <ol>
 <li>Technique 10: <a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/November%2030?preview=Scale%20Exercise%20I%20%28Morning%20Mando%20Meditations%29%20-%20Score.pdf" target="_blank" rel="noopener">MM Scale Exercise I</a></li>
 <li>Ear 20: Black Mountain Rag + Boston Boy, play along (<a href="https://youtu.be/CE--L4_BOzY" target="_blank" rel="noopener">BMR</a>) (<a href="https://youtu.be/IgCpLOfXmLQ" target="_blank" rel="noopener">Boston Boy</a>)</li>
 <li>Playing: Jam — take breaks on 2+ tunes you didn't call</li>
 </ol>
-<h4 id="sun-dec-6">Sun Dec 6</h4>
+<h4 id="d-2026-12-06">Sun Dec 6</h4>
 <ol>
 <li>Technique 20: MM sheet of choice — whichever is weakest (<a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/November%2030?preview=Scale%20Exercise%20I%20%28Morning%20Mando%20Meditations%29%20-%20Score.pdf" target="_blank" rel="noopener">Scale</a> · <a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/November%2030?preview=Picking%20Exercise%20I%20%28Morning%20Mando%20Meditations%29%20-%20Score.pdf" target="_blank" rel="noopener">Picking</a> · <a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/November%2030?preview=Double%20Stop%20Exercise%20I%20%28Morning%20Mando%20Meditations%29%20-%20Score.pdf" target="_blank" rel="noopener">Double Stop</a>)</li>
 <li>Theory 20: <a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/November%2030?preview=1st%20Postion%20Major%20Triads%20All%20Keys.tef.pdf" target="_blank" rel="noopener">Triads</a>, all 12 — log top clean tempo</li>
@@ -193,7 +209,7 @@ del { color: var(--muted); }
 </ul>
 </section>
 <hr />
-<h3 id="week-of-nov-23-blacks-fork-ae">Week of Nov 23 — Black's Fork &amp; A/E</h3>
+<h3 id="w-2026-11-23">Week of Nov 23 — Black's Fork &amp; A/E</h3>
 <p>Winter Fiddle Tune Project tunes in A. Fire On The Mountain moves to Repertoire Review; Cripple Creek joins it (learned by Wed).</p>
 <h4 id="goals_2">Goals</h4>
 <ol>
@@ -205,43 +221,43 @@ del { color: var(--muted); }
 <li>Original tune: playable B part, using workshop ideas</li>
 </ol>
 <p><strong>Music Goals advanced:</strong> Major arpeggios in 1st position (Jan 2027) · Winter Fiddle Tune Project · Write 3 fiddle tunes · 5 days/week logged</p>
-<h4 id="mon-nov-23">Mon Nov 23</h4>
+<h4 id="d-2026-11-23">Mon Nov 23</h4>
 <ol>
 <li>Technique 20: <a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/November%2023?preview=WeeklyMandoWorkout_StringCrossings_CrossPicking.pdf" target="_blank" rel="noopener">String Crossings</a>, weeks 1 &amp; 4 — log BPM</li>
 <li>Ear 20: Black's Fork, A part (<a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/November%2023?preview=Black%27s%20Fork%20slow%20%28Matt%20Flinner%20Tunes%20for%20Mandolin%29.mp3" target="_blank" rel="noopener">slow audio</a>) (<a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/November%2023?preview=Black%27s%20Fork%20%28Matt%20Flinner%20Tunes%20for%20Mandolin%29%20-%20Score.pdf" target="_blank" rel="noopener">score</a>)</li>
 <li>Composition 20: Original, B part</li>
 </ol>
-<h4 id="tue-nov-24">Tue Nov 24</h4>
+<h4 id="d-2026-11-24">Tue Nov 24</h4>
 <ol>
 <li>Technique 20: <a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/November%2023?preview=Scale%20-%20A%20Major%20%237%20Linear.pdf" target="_blank" rel="noopener">Scale – A Major #7 Linear</a> (shifting in A)</li>
 <li>Ear 20: Black's Fork, B part (<a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/November%2023?preview=Black%27s%20Fork%20slow%20%28Matt%20Flinner%20Tunes%20for%20Mandolin%29.mp3" target="_blank" rel="noopener">slow audio</a>) (<a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/November%2023?preview=Black%27s%20Fork%20%28Matt%20Flinner%20Tunes%20for%20Mandolin%29%20-%20Score.pdf" target="_blank" rel="noopener">score</a>)</li>
 <li>Theory 20: <a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/November%2023?preview=1st%20Postion%20Major%20Triads%20All%20Keys.tef.pdf" target="_blank" rel="noopener">Triads</a>, G D A C</li>
 </ol>
-<h4 id="wed-nov-25">Wed Nov 25</h4>
+<h4 id="d-2026-11-25">Wed Nov 25</h4>
 <ol>
 <li>Technique 20: <a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/November%2023?preview=WeeklyMandoWorkout_StringCrossings_CrossPicking.pdf" target="_blank" rel="noopener">String Crossings</a>, weeks 1 &amp; 4 — log BPM</li>
 <li>Ear 20: Cripple Creek, A part (<a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/November%2023?preview=Cripple%20Creek.mp4" target="_blank" rel="noopener">Flinner video</a>) (<a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/November%2023?preview=Cripple%20Creek%20%28Mandolin%20Practice%20Techniques%20II%29%20-%20Score.pdf" target="_blank" rel="noopener">score</a>)</li>
 <li>Repertoire Review</li>
 </ol>
-<h4 id="thu-nov-26">Thu Nov 26</h4>
+<h4 id="d-2026-11-26">Thu Nov 26</h4>
 <ol>
 <li>Technique 20: <a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/November%2023?preview=WeeklyMandolinWorkout_ScalesUpTheNeck.pdf" target="_blank" rel="noopener">Scales Up The Neck</a> (Setiawan) — shifting in D</li>
 <li>Ear 20: Cumberland Gap, A part (<a href="https://youtu.be/7AQXYXzjbwk" target="_blank" rel="noopener">recording</a>) (<a href="https://www.pegheadnation.com/string-school/courses/the-advancing-mandolinist/cumberland-gap-part-1-part-melody/" target="_blank" rel="noopener">Peghead lesson</a>) (<a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/November%2023?preview=AdvMandoCumberlandGap.pdf" target="_blank" rel="noopener">tab</a>)</li>
 <li>Theory 20: <a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/November%2023?preview=1st%20Postion%20Major%20Triads%20All%20Keys.tef.pdf" target="_blank" rel="noopener">Triads</a>, F B♭ E♭ E</li>
 </ol>
-<h4 id="fri-nov-27">Fri Nov 27</h4>
+<h4 id="d-2026-11-27">Fri Nov 27</h4>
 <ol>
 <li>Technique 20: <a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/November%2023?preview=WeeklyMandoWorkout_StringCrossings_CrossPicking.pdf" target="_blank" rel="noopener">String Crossings</a>, weeks 1 &amp; 4 — log BPM</li>
 <li>Ear 20: Cumberland Gap, B part (<a href="https://youtu.be/7AQXYXzjbwk" target="_blank" rel="noopener">recording</a>) (<a href="https://www.pegheadnation.com/string-school/courses/the-advancing-mandolinist/cumberland-gap-part-1-part-melody/" target="_blank" rel="noopener">Peghead lesson</a>) (<a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/November%2023?preview=AdvMandoCumberlandGap.pdf" target="_blank" rel="noopener">tab</a>)</li>
 <li>Composition 20: Original, B part</li>
 </ol>
-<h4 id="sat-nov-28">Sat Nov 28</h4>
+<h4 id="d-2026-11-28">Sat Nov 28</h4>
 <ol>
 <li>Technique 20: <a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/November%2023?preview=WeeklyMandolinWorkout_KeyOfE.pdf" target="_blank" rel="noopener">Key of E</a> (Setiawan) + <a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/November%2023?preview=Double%20Stop%20Exercise%20IV%20%28Morning%20Mando%20Meditations%29%20-%20Score.pdf" target="_blank" rel="noopener">Double Stop Exercise IV</a> (Flinner, A/E)</li>
 <li>Theory 20: <a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/November%2023?preview=1st%20Postion%20Major%20Triads%20All%20Keys.tef.pdf" target="_blank" rel="noopener">Triads</a>, B F♯ A♭ D♭</li>
 <li>Ear 20: Cumberland Gap, whole tune — play along with the <a href="https://youtu.be/7AQXYXzjbwk" target="_blank" rel="noopener">recording</a> (<a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/November%2023?preview=AdvMandoCumberlandGap.pdf" target="_blank" rel="noopener">tab</a>)</li>
 </ol>
-<h4 id="sun-nov-29">Sun Nov 29</h4>
+<h4 id="d-2026-11-29">Sun Nov 29</h4>
 <ol>
 <li>Technique 20: <a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/November%2023?preview=G%20Major%20Scale%20on%20One%20String%20%28Mandolin%20Practice%20Techniques%20II%29%20-%20Score.pdf" target="_blank" rel="noopener">G Major Scale on One String</a> + <a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/November%2023?preview=G%20Diatonic%20Double%20Stop%20Exercise%20%28Mandolin%20Practice%20Techniques%20II%29%20-%20Score.pdf" target="_blank" rel="noopener">G Diatonic Double Stop Exercise</a></li>
 <li>Theory 20: <a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/November%2023?preview=1st%20Postion%20Major%20Triads%20All%20Keys.tef.pdf" target="_blank" rel="noopener">Triads</a>, all 12 starting from the 3rd</li>
@@ -275,7 +291,7 @@ del { color: var(--muted); }
 </ul>
 </section>
 <hr />
-<h3 id="week-of-nov-16-workshop-prep">Week of Nov 16 — Workshop Prep</h3>
+<h3 id="w-2026-11-16">Week of Nov 16 — Workshop Prep</h3>
 <p>Ethan Setiawan workshop: Sat Nov 21. Reference: <a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/November%2016?preview=Workshop%20Prep%20%E2%80%93%20Video%20Timestamps%20%28St.%20Anne%27s%20-%20Big%20Sciota%29.md" target="_blank" rel="noopener">Workshop Prep – Video Timestamps</a> · <a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/November%2016?preview=Fiddle%20Tune%20Exploration.mp4" target="_blank" rel="noopener">Fiddle Tune Exploration (Jolliff)</a></p>
 <h4 id="goals_3">Goals</h4>
 <ol>
@@ -284,43 +300,43 @@ del { color: var(--muted); }
 <li>Original tune: start it; playable A part by Fri</li>
 <li><a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/November%2016?preview=1st%20Postion%20Major%20Triads%20All%20Keys.tef.pdf" target="_blank" rel="noopener">Major sheet</a>: all 12 keys over 3 sessions, 4 keys each, at a mistake-free tempo</li>
 </ol>
-<h4 id="mon-nov-16">Mon Nov 16</h4>
+<h4 id="d-2026-11-16">Mon Nov 16</h4>
 <ol>
 <li>Technique 20: <a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/November%2016?preview=WeeklyMandoWorkout_StringCrossings_CrossPicking.pdf" target="_blank" rel="noopener">String Crossings / Cross-Picking</a></li>
 <li>Ear 20: St. Anne's improv exercise (<a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/November%2016?preview=Fiddle%20Tune%20Exploration.mp4" target="_blank" rel="noopener">video 08:54</a>) (<a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/November%2016?preview=St.%20Anne%27s%20Reel%2C%20Improvisation%20Exercise.tef.pdf" target="_blank" rel="noopener">tab</a>)</li>
 <li>Composition 20: Start original</li>
 </ol>
-<h4 id="tue-nov-17">Tue Nov 17</h4>
+<h4 id="d-2026-11-17">Tue Nov 17</h4>
 <ol>
 <li>Technique 20: <a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/November%2016?preview=WeeklyMandoWorkout_StringCrossings_CrossPicking.pdf" target="_blank" rel="noopener">String Crossings / Cross-Picking</a></li>
 <li>Theory 20: <a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/November%2016?preview=1st%20Postion%20Major%20Triads%20All%20Keys.tef.pdf" target="_blank" rel="noopener">Major sheet</a>, G D A C</li>
 <li>Composition 20: Original</li>
 </ol>
-<h4 id="wed-nov-18">Wed Nov 18</h4>
+<h4 id="d-2026-11-18">Wed Nov 18</h4>
 <ol>
 <li>Technique 20: <a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/November%2016?preview=WeeklyMandoWorkout_StringCrossings_CrossPicking.pdf" target="_blank" rel="noopener">String Crossings / Cross-Picking</a></li>
 <li>Ear 20: Big Sciota reduction → cross-picking solo (<a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/November%2016?preview=Fiddle%20Tune%20Exploration.mp4" target="_blank" rel="noopener">video 1:17:33</a>, <a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/November%2016?preview=Fiddle%20Tune%20Exploration.mp4" target="_blank" rel="noopener">1:25:00</a>) (<a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/November%2016?preview=Big%20Sciota%20Half%20Note%20Reduction%2C%20Double%20Stop%20Solo.tef.pdf" target="_blank" rel="noopener">tab: reduction</a> / <a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/November%2016?preview=Big%20Sciota%20Cross-picking.tef.pdf" target="_blank" rel="noopener">cross-picking</a>)</li>
 <li>Repertoire Review</li>
 </ol>
-<h4 id="thu-nov-19">Thu Nov 19</h4>
+<h4 id="d-2026-11-19">Thu Nov 19</h4>
 <ol>
 <li>Technique 20: <a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/November%2016?preview=Big%20Sciota%20Cross-picking.tef.pdf" target="_blank" rel="noopener">Big Sciota Cross-picking</a></li>
 <li>Theory 20: <a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/November%2016?preview=1st%20Postion%20Major%20Triads%20All%20Keys.tef.pdf" target="_blank" rel="noopener">Major sheet</a>, F B♭ E♭ E</li>
 <li>Composition 20: Original</li>
 </ol>
-<h4 id="fri-nov-20">Fri Nov 20</h4>
+<h4 id="d-2026-11-20">Fri Nov 20</h4>
 <ol>
 <li>Technique 20: <a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/November%2016?preview=WeeklyMandoWorkout_StringCrossings_CrossPicking.pdf" target="_blank" rel="noopener">String Crossings / Cross-Picking</a></li>
 <li>Ear 20: St. Anne's reduction + themes (<a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/November%2016?preview=Fiddle%20Tune%20Exploration.mp4" target="_blank" rel="noopener">video 32:13</a>, <a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/November%2016?preview=Fiddle%20Tune%20Exploration.mp4" target="_blank" rel="noopener">45:06</a>) (<a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/November%2016?preview=St%20Anne%27s%20Reel%2C%20Quarter%20Note%20Reduction%2C%20Variation.tef.pdf" target="_blank" rel="noopener">tab: reduction</a> / <a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/November%2016?preview=St.%20Anne%27s%20Reel%2C%20Solo%20Developing%20Themes%20From%20Melody%20.tef.pdf" target="_blank" rel="noopener">themes</a>)</li>
 <li>Composition 20: Original, A part playable</li>
 </ol>
-<h4 id="sat-nov-21">Sat Nov 21</h4>
+<h4 id="d-2026-11-21">Sat Nov 21</h4>
 <ol>
 <li>Technique 20: <a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/November%2016?preview=WeeklyMandoWorkout_StringCrossings_CrossPicking.pdf" target="_blank" rel="noopener">String Crossings / Cross-Picking</a></li>
 <li>Playing: Ethan Setiawan workshop</li>
 <li>Composition 20: Apply workshop ideas</li>
 </ol>
-<h4 id="sun-nov-22">Sun Nov 22</h4>
+<h4 id="d-2026-11-22">Sun Nov 22</h4>
 <ol>
 <li>Technique 20: <a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/November%2016?preview=G%20Major%20Scale%20on%20One%20String%20%28Mandolin%20Practice%20Techniques%20II%29%20-%20Score.pdf" target="_blank" rel="noopener">G Major Scale on One String</a> + <a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/November%2016?preview=G%20Diatonic%20Double%20Stop%20Exercise%20%28Mandolin%20Practice%20Techniques%20II%29%20-%20Score.pdf" target="_blank" rel="noopener">G Diatonic Double Stop Exercise</a></li>
 <li>Repertoire Review</li>
@@ -338,7 +354,7 @@ del { color: var(--muted); }
 </ul>
 </section>
 <hr />
-<h3 id="week-of-nov-9-g-d">Week of Nov 9 — G &amp; D</h3>
+<h3 id="w-2026-11-09">Week of Nov 9 — G &amp; D</h3>
 <p>Recordings: <a href="https://youtube.com/playlist?list=PLXN0ILsc5gAI&amp;si=Od1BL12wfEzBUxQY" target="_blank" rel="noopener">Winter '27 playlist (YouTube)</a></p>
 <h4 id="goals_4">Goals</h4>
 <ol>
@@ -347,43 +363,43 @@ del { color: var(--muted); }
 <li>Repertoire Review</li>
 <li>Log 7/7 days</li>
 </ol>
-<h4 id="mon-nov-9">Mon Nov 9</h4>
+<h4 id="d-2026-11-09">Mon Nov 9</h4>
 <ol>
 <li>Warm-up 10: <a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/November%209?preview=Picking%20Exercise%20V%20%28Mandolin%20Practice%20Techniques%20II%29%20-%20Score.pdf" target="_blank" rel="noopener">Picking Exercise V</a></li>
 <li>Theory 20: G major triad, <a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/November%209?preview=1st%20Postion%20Major%20Triads%20All%20Keys.tef.pdf" target="_blank" rel="noopener">Jolliff major sheet</a></li>
 <li>Ear 30: <a href="https://youtu.be/0gb2wXK930E?si=dcgqyQ3D2HGnyv_z" target="_blank" rel="noopener">Ora Lee</a> by ear (<a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/November%209?preview=Ora%20Lee.pdf" target="_blank" rel="noopener">tab</a>)</li>
 </ol>
-<h4 id="tue-nov-10">Tue Nov 10</h4>
+<h4 id="d-2026-11-10">Tue Nov 10</h4>
 <ol>
 <li>Warm-up 10: <a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/November%209?preview=G%20Major%20Scale%20on%20One%20String%20%28Mandolin%20Practice%20Techniques%20II%29%20-%20Score.pdf" target="_blank" rel="noopener">G Major Scale on One String</a></li>
 <li>Theory 20: <a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/November%209?preview=1st%20Postion%20Major%20Triads%20All%20Keys.tef.pdf" target="_blank" rel="noopener">Major sheet</a> full pass, note trouble keys; start <a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/November%209?preview=1st%20Position%20Minor%20Triads%2C%20All%20Keys.tef.pdf" target="_blank" rel="noopener">minor sheet</a></li>
 <li>Ear 30: <a href="https://youtu.be/0gb2wXK930E?si=dcgqyQ3D2HGnyv_z" target="_blank" rel="noopener">Ora Lee</a> review, then <a href="https://youtu.be/BcYyBTAOTg4?si=rfgmWnrX_UNpol-U" target="_blank" rel="noopener">Liberty</a> by ear (tab: <a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/November%209?preview=Liberty_Simplified_Tab.pdf" target="_blank" rel="noopener">simplified</a> / <a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/November%209?preview=Liberty_Adv_Tab.pdf" target="_blank" rel="noopener">adv</a>)</li>
 </ol>
-<h4 id="wed-nov-11">Wed Nov 11</h4>
+<h4 id="d-2026-11-11">Wed Nov 11</h4>
 <ol>
 <li>Warm-up 10: <a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/November%209?preview=G%20Diatonic%20Double%20Stop%20Exercise%20%28Mandolin%20Practice%20Techniques%20II%29%20-%20Score.pdf" target="_blank" rel="noopener">G Diatonic Double Stop Exercise</a></li>
 <li>Theory 20: <a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/November%209?preview=1st%20Postion%20Major%20Triads%20All%20Keys.tef.pdf" target="_blank" rel="noopener">Major sheet</a> trouble keys; <a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/November%209?preview=1st%20Position%20Minor%20Triads%2C%20All%20Keys.tef.pdf" target="_blank" rel="noopener">minor sheet</a> first half</li>
 <li>Repertoire Review</li>
 </ol>
-<h4 id="thu-nov-12">Thu Nov 12</h4>
+<h4 id="d-2026-11-12">Thu Nov 12</h4>
 <ol>
 <li>Warm-up 10: <a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/November%209?preview=Lick%20%235%20%28Mandolin%20Practice%20Techniques%20II%29%20-%20Score.pdf" target="_blank" rel="noopener">Lick #5</a></li>
 <li>Theory 20: <a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/November%209?preview=1st%20Position%20Minor%20Triads%2C%20All%20Keys.tef.pdf" target="_blank" rel="noopener">Minor sheet</a> full pass</li>
 <li>Ear 30: <a href="https://youtu.be/BcYyBTAOTg4?si=rfgmWnrX_UNpol-U" target="_blank" rel="noopener">Liberty</a> review, then <a href="https://youtu.be/sdpjSaDIlzo?si=udGsNspzFoww0-Bd" target="_blank" rel="noopener">Grey Owl</a> by ear (<a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/November%209?preview=Grey_Owl_Tab.pdf" target="_blank" rel="noopener">tab</a>)</li>
 </ol>
-<h4 id="fri-nov-13">Fri Nov 13</h4>
+<h4 id="d-2026-11-13">Fri Nov 13</h4>
 <ol>
 <li>Warm-up 10: <a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/November%209?preview=Scale%20Exercise%20VI%20%28Mandolin%20Practice%20Techniques%20II%29%20-%20Score.pdf" target="_blank" rel="noopener">Scale Exercise VI</a> (D)</li>
 <li>Theory 20: Both sheets (<a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/November%209?preview=1st%20Postion%20Major%20Triads%20All%20Keys.tef.pdf" target="_blank" rel="noopener">major</a> / <a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/November%209?preview=1st%20Position%20Minor%20Triads%2C%20All%20Keys.tef.pdf" target="_blank" rel="noopener">minor</a>), trouble keys</li>
 <li>Repertoire Review</li>
 </ol>
-<h4 id="sat-nov-14">Sat Nov 14</h4>
+<h4 id="d-2026-11-14">Sat Nov 14</h4>
 <ol>
 <li>Warm-up 10: <a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/November%209?preview=Picking%20Exercise%20V%20%28Mandolin%20Practice%20Techniques%20II%29%20-%20Score.pdf" target="_blank" rel="noopener">Picking Exercise V</a></li>
 <li>Theory 20: <a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/November%209?preview=Diatonic%20Arpeggio%20Exercise%20in%20G%20%28Mandolin%20Practice%20Techniques%20II%29%20-%20Score.pdf" target="_blank" rel="noopener">Diatonic Arpeggio Exercise in G</a></li>
 <li>Ear 30: <a href="https://youtu.be/0gb2wXK930E?si=dcgqyQ3D2HGnyv_z" target="_blank" rel="noopener">Ora Lee</a>, <a href="https://youtu.be/BcYyBTAOTg4?si=rfgmWnrX_UNpol-U" target="_blank" rel="noopener">Liberty</a>, <a href="https://youtu.be/sdpjSaDIlzo?si=udGsNspzFoww0-Bd" target="_blank" rel="noopener">Grey Owl</a> from memory toward tempo</li>
 </ol>
-<h4 id="sun-nov-15">Sun Nov 15</h4>
+<h4 id="d-2026-11-15">Sun Nov 15</h4>
 <ol>
 <li>Warm-up 10: <a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/November%209?preview=G%20Diatonic%20Double%20Stop%20Exercise%20%28Mandolin%20Practice%20Techniques%20II%29%20-%20Score.pdf" target="_blank" rel="noopener">G Diatonic Double Stop Exercise</a></li>
 <li>Theory 20: Both sheets (<a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/November%209?preview=1st%20Postion%20Major%20Triads%20All%20Keys.tef.pdf" target="_blank" rel="noopener">major</a> / <a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/November%209?preview=1st%20Position%20Minor%20Triads%2C%20All%20Keys.tef.pdf" target="_blank" rel="noopener">minor</a>); tempo check, logged</li>
@@ -421,5 +437,45 @@ del { color: var(--muted); }
 </ul>
 </section>
 </main>
+<script>
+(() => {
+  const DATES = {"2026-11-09": "d-2026-11-09", "2026-11-10": "d-2026-11-10", "2026-11-11": "d-2026-11-11", "2026-11-12": "d-2026-11-12", "2026-11-13": "d-2026-11-13", "2026-11-14": "d-2026-11-14", "2026-11-15": "d-2026-11-15", "2026-11-16": "d-2026-11-16", "2026-11-17": "d-2026-11-17", "2026-11-18": "d-2026-11-18", "2026-11-19": "d-2026-11-19", "2026-11-20": "d-2026-11-20", "2026-11-21": "d-2026-11-21", "2026-11-22": "d-2026-11-22", "2026-11-23": "d-2026-11-23", "2026-11-24": "d-2026-11-24", "2026-11-25": "d-2026-11-25", "2026-11-26": "d-2026-11-26", "2026-11-27": "d-2026-11-27", "2026-11-28": "d-2026-11-28", "2026-11-29": "d-2026-11-29", "2026-11-30": "d-2026-11-30", "2026-12-01": "d-2026-12-01", "2026-12-02": "d-2026-12-02", "2026-12-03": "d-2026-12-03", "2026-12-04": "d-2026-12-04", "2026-12-05": "d-2026-12-05", "2026-12-06": "d-2026-12-06", "2026-12-07": "d-2026-12-07", "2026-12-08": "d-2026-12-08", "2026-12-09": "d-2026-12-09", "2026-12-10": "d-2026-12-10", "2026-12-11": "d-2026-12-11", "2026-12-12": "d-2026-12-12", "2026-12-13": "d-2026-12-13"};
+  const MONTHS = ["January","February","March","April","May","June","July",
+                  "August","September","October","November","December"];
+  const el = document.getElementById("cal");
+  if (!el) return;
+  const now = new Date();
+  let y = now.getFullYear(), m = now.getMonth();
+  const pad = n => String(n).padStart(2, "0");
+  const todayIso = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+  function render() {
+    const first = new Date(y, m, 1);
+    const lead = (first.getDay() + 6) % 7;            // Monday-first
+    const days = new Date(y, m + 1, 0).getDate();
+    let h = `<div class="cal-head">
+      <button data-d="-12" title="Previous year">&laquo;</button>
+      <button data-d="-1" title="Previous month">&lsaquo;</button>
+      <span>${MONTHS[m]} ${y}</span>
+      <button data-d="1" title="Next month">&rsaquo;</button>
+      <button data-d="12" title="Next year">&raquo;</button></div><div class="cal-grid">`;
+    for (const d of ["M","T","W","T","F","S","S"]) h += `<span class="dow">${d}</span>`;
+    for (let i = 0; i < lead; i++) h += "<span></span>";
+    for (let d = 1; d <= days; d++) {
+      const iso = `${y}-${pad(m + 1)}-${pad(d)}`;
+      const cls = iso === todayIso ? " today" : "";
+      h += DATES[iso] ? `<a href="#${DATES[iso]}" class="${cls.trim()}">${d}</a>`
+                      : `<span class="day${cls}">${d}</span>`;
+    }
+    el.innerHTML = h + "</div>";
+  }
+  el.addEventListener("click", e => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    const t = new Date(y, m + Number(b.dataset.d), 1);
+    y = t.getFullYear(); m = t.getMonth(); render();
+  });
+  render();
+})();
+</script>
 </body>
 </html>

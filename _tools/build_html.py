@@ -4,6 +4,7 @@
 Usage: python3 _tools/build_html.py "<path to Practice Plans - All Weeks.md>" index.html
 Needs the `markdown` package (pip install markdown).
 """
+import json
 import re
 import sys
 
@@ -15,6 +16,35 @@ md_text = open(src, encoding="utf-8").read()
 md_text = re.sub(r"(?m)^((?![-*] |\d+\. |\s).+)\n(?=(?:[-*] |\d+\. ))", r"\1\n\n", md_text)
 
 body = markdown.Markdown(extensions=["toc", "sane_lists"]).convert(md_text)
+# Give each day heading a date id (d-YYYY-MM-DD) and collect dates for the calendar
+MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
+dates = {}
+year = week_month = None
+def tag_heading(m):
+    global year, week_month
+    level, hid, text = m.group(1), m.group(2), m.group(3)
+    if level == "2" and re.fullmatch(r"\d{4}", text.strip()):
+        year = int(text.strip())
+    elif level == "3":
+        w = re.match(r"Week of (\w{3}) (\d{1,2})", text)
+        if w and year:
+            week_month = MONTHS.index(w.group(1)) + 1
+            iso = f"{year}-{week_month:02d}-{int(w.group(2)):02d}"
+            dates.setdefault(iso, "w-" + iso)
+            return f'<h3 id="w-{iso}">{text}</h3>'
+    elif level == "4" and year:
+        d = re.match(r"(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun) (\w{3}) (\d{1,2})\b", text)
+        if d and d.group(1) in MONTHS:
+            mo = MONTHS.index(d.group(1)) + 1
+            y = year + 1 if week_month and mo < week_month else year
+            iso = f"{y}-{mo:02d}-{int(d.group(2)):02d}"
+            dates[iso] = "d-" + iso
+            return f'<h4 id="d-{iso}">{text}</h4>'
+    return m.group(0)
+body = re.sub(r'<h([234]) id="([^"]*)">(.*?)</h\1>', tag_heading, body)
+cal = '<nav class="cal" id="cal" aria-label="Calendar"></nav>'
+body = body.replace("<h2", cal + "\n<h2", 1)
+
 # External links open in a new tab
 body = re.sub(r'<a href="(https?://[^"]+)"', r'<a href="\1" target="_blank" rel="noopener"', body)
 
@@ -51,12 +81,67 @@ code {{ font-size: .9em; background: var(--refl); padding: .05rem .3rem; border-
 del {{ color: var(--muted); }}
 .refl {{ background: var(--refl); border-radius: 8px; padding: .2rem 1rem .6rem; margin-top: 1.6rem; }}
 .refl h4 {{ margin-top: 1rem; border: 0; padding: 0; }}
+h3, h4 {{ scroll-margin-top: 1rem; }}
+.cal {{ width: 15.5rem; margin: 1.2rem 0 .5rem; padding: .6rem .7rem; border: 1px solid var(--rule);
+  border-radius: 8px; font-size: .85rem; background: var(--card); }}
+.cal-head {{ display: flex; align-items: center; justify-content: space-between; margin-bottom: .4rem; }}
+.cal-head span {{ font-weight: 600; }}
+.cal button {{ background: none; border: 0; color: var(--muted); cursor: pointer; font: inherit;
+  padding: .1rem .35rem; border-radius: 4px; }}
+.cal button:hover {{ color: var(--accent); background: var(--refl); }}
+.cal-grid {{ display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; text-align: center; }}
+.cal-grid .dow {{ color: var(--muted); font-size: .72rem; padding-bottom: .15rem; }}
+.cal-grid span, .cal-grid a {{ display: block; padding: .2rem 0; border-radius: 4px; }}
+.cal-grid span.day {{ color: var(--muted); opacity: .5; }}
+.cal-grid a {{ color: var(--fg); text-decoration: none; font-weight: 600; background: var(--refl); }}
+.cal-grid a:hover {{ color: var(--accent); outline: 1px solid var(--accent); }}
+.cal-grid .today {{ box-shadow: inset 0 0 0 1px var(--accent); }}
 </style>
 </head>
 <body>
 <main>
 {body}
 </main>
+<script>
+(() => {{
+  const DATES = {json.dumps(dates, sort_keys=True)};
+  const MONTHS = ["January","February","March","April","May","June","July",
+                  "August","September","October","November","December"];
+  const el = document.getElementById("cal");
+  if (!el) return;
+  const now = new Date();
+  let y = now.getFullYear(), m = now.getMonth();
+  const pad = n => String(n).padStart(2, "0");
+  const todayIso = `${{now.getFullYear()}}-${{pad(now.getMonth() + 1)}}-${{pad(now.getDate())}}`;
+  function render() {{
+    const first = new Date(y, m, 1);
+    const lead = (first.getDay() + 6) % 7;            // Monday-first
+    const days = new Date(y, m + 1, 0).getDate();
+    let h = `<div class="cal-head">
+      <button data-d="-12" title="Previous year">&laquo;</button>
+      <button data-d="-1" title="Previous month">&lsaquo;</button>
+      <span>${{MONTHS[m]}} ${{y}}</span>
+      <button data-d="1" title="Next month">&rsaquo;</button>
+      <button data-d="12" title="Next year">&raquo;</button></div><div class="cal-grid">`;
+    for (const d of ["M","T","W","T","F","S","S"]) h += `<span class="dow">${{d}}</span>`;
+    for (let i = 0; i < lead; i++) h += "<span></span>";
+    for (let d = 1; d <= days; d++) {{
+      const iso = `${{y}}-${{pad(m + 1)}}-${{pad(d)}}`;
+      const cls = iso === todayIso ? " today" : "";
+      h += DATES[iso] ? `<a href="#${{DATES[iso]}}" class="${{cls.trim()}}">${{d}}</a>`
+                      : `<span class="day${{cls}}">${{d}}</span>`;
+    }}
+    el.innerHTML = h + "</div>";
+  }}
+  el.addEventListener("click", e => {{
+    const b = e.target.closest("button");
+    if (!b) return;
+    const t = new Date(y, m + Number(b.dataset.d), 1);
+    y = t.getFullYear(); m = t.getMonth(); render();
+  }});
+  render();
+}})();
+</script>
 </body>
 </html>
 """
@@ -65,6 +150,7 @@ del {{ color: var(--muted); }}
 page = re.sub(r'(<h4 id="reflections[^"]*">.*?)(?=<hr />|</main>)',
               r'<section class="refl">\1</section>\n', page, flags=re.S)
 open(dst, "w", encoding="utf-8").write(page)
-print("weeks:", len(re.findall(r'<h3 id="week-of', page)),
+print("weeks:", len(re.findall(r'<h3 id="w-', page)),
       "| reflections panels:", page.count('class="refl"'),
-      "| devonthink links:", page.count("x-devonthink"))
+      "| devonthink links:", page.count("x-devonthink"),
+      "| calendar dates:", len(dates))
