@@ -54,7 +54,7 @@ _root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 _fav = base64.b64encode(open(os.path.join(_root, "favicon.svg"), "rb").read()).decode()
 # The SVG icon is embedded so the page shows it wherever the HTML is opened;
 # favicon.ico and apple-touch-icon.png are served from the repo root.
-icons = (f'<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">\n'
+icons = (f'<link rel="icon" href="favicon.ico" sizes="32x32">\n'
          f'<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,{_fav}">\n'
          '<link rel="apple-touch-icon" href="apple-touch-icon.png">')
 
