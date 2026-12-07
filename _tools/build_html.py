@@ -4,7 +4,9 @@
 Usage: python3 _tools/build_html.py "<path to Practice Plans - All Weeks.md>" index.html
 Needs the `markdown` package (pip install markdown).
 """
+import base64
 import json
+import os
 import re
 import sys
 
@@ -48,12 +50,21 @@ body = body.replace("<h2", cal + "\n<h2", 1)
 # External links open in a new tab
 body = re.sub(r'<a href="(https?://[^"]+)"', r'<a href="\1" target="_blank" rel="noopener"', body)
 
+_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+_fav = base64.b64encode(open(os.path.join(_root, "favicon.svg"), "rb").read()).decode()
+# The SVG icon is embedded so the page shows it wherever the HTML is opened;
+# favicon.ico and apple-touch-icon.png are served from the repo root.
+icons = (f'<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">\n'
+         f'<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,{_fav}">\n'
+         '<link rel="apple-touch-icon" href="apple-touch-icon.png">')
+
 page = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Practice Plans</title>
+{icons}
 <style>
 :root {{
   --bg: #fbfaf7; --fg: #1f1d1a; --muted: #6b665e; --rule: #e4e0d8;
