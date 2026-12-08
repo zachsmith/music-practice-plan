@@ -45,7 +45,7 @@ def tag_heading(m):
             y = year + 1 if week_month and mo < week_month else year
             iso = f"{y}-{mo:02d}-{int(d.group(2)):02d}"
             dates[iso] = "d-" + iso
-            return f'<h4 id="d-{iso}">{text}</h4>'
+            return f'<h4 id="d-{iso}">{text}{permalink("d-" + iso)}</h4>'
     return m.group(0)
 body = re.sub(r'<h([234]) id="([^"]*)">(.*?)</h\1>', tag_heading, body)
 cal = '<nav class="cal" id="cal" aria-label="Calendar"></nav>'
