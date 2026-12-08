@@ -96,9 +96,13 @@ del {{ color: var(--muted); }}
 .refl {{ background: var(--refl); border-radius: 8px; padding: .2rem 1rem .6rem; margin-top: 1.6rem; }}
 .refl h4 {{ margin-top: 1rem; border: 0; padding: 0; }}
 h2, h3, h4 {{ scroll-margin-top: 1rem; }}
-.anchor {{ margin-left: .4rem; color: var(--muted); text-decoration: none; font-weight: 400; opacity: 0; }}
-h2:hover .anchor, h3:hover .anchor, .anchor:focus {{ opacity: 1; }}
-@media (hover: none) {{ .anchor {{ opacity: .4; }} }}
+.anchor {{ margin-left: .4rem; color: var(--muted); text-decoration: none; font-weight: 400;
+  opacity: .45; cursor: pointer; }}
+.anchor:hover, .anchor:focus {{ opacity: 1; color: var(--accent); }}
+.toast {{ position: fixed; left: 50%; bottom: 1.5rem; transform: translateX(-50%); background: var(--fg);
+  color: var(--bg); padding: .45rem .9rem; border-radius: 6px; font-size: .85rem; opacity: 0;
+  transition: opacity .2s; pointer-events: none; }}
+.toast.show {{ opacity: .92; }}
 .cal {{ width: 15.5rem; margin: 1.2rem 0 .5rem; padding: .6rem .7rem; border: 1px solid var(--rule);
   border-radius: 8px; font-size: .85rem; background: var(--card); }}
 .cal-head {{ display: flex; align-items: center; justify-content: space-between; margin-bottom: .4rem; }}
@@ -157,6 +161,29 @@ h2:hover .anchor, h3:hover .anchor, .anchor:focus {{ opacity: 1; }}
     y = t.getFullYear(); m = t.getMonth(); render();
   }});
   render();
+}})();
+</script>
+<script>
+// "#" permalinks: copy the full URL and update the address bar instead of only jumping
+(() => {{
+  const toast = document.createElement("div");
+  toast.className = "toast"; toast.setAttribute("role", "status");
+  document.body.appendChild(toast);
+  let timer;
+  const show = msg => {{
+    toast.textContent = msg; toast.classList.add("show");
+    clearTimeout(timer); timer = setTimeout(() => toast.classList.remove("show"), 1600);
+  }};
+  document.addEventListener("click", async e => {{
+    const a = e.target.closest("a.anchor");
+    if (!a) return;
+    e.preventDefault();
+    const url = location.origin + location.pathname + a.getAttribute("href");
+    history.replaceState(null, "", a.getAttribute("href"));
+    a.parentElement.scrollIntoView({{ behavior: "smooth" }});
+    try {{ await navigator.clipboard.writeText(url); show("Link copied"); }}
+    catch {{ show("Link: " + url); }}
+  }});
 }})();
 </script>
 </body>
