@@ -43,7 +43,7 @@ h2, h3, h4 { scroll-margin-top: 1rem; }
   transition: opacity .2s; pointer-events: none; }
 .toast.show { opacity: .92; }
 .cal { width: 15.5rem; margin: 1.2rem 0 .5rem; padding: .6rem .7rem; border: 1px solid var(--rule);
-  border-radius: 8px; font-size: .85rem; background: var(--card); }
+  border-radius: 8px; font-size: .85rem; background: var(--card); min-height: 16.1rem; }
 .cal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: .4rem; }
 .cal-head span { font-weight: 600; }
 .cal button { background: none; border: 0; color: var(--muted); cursor: pointer; font: inherit;
@@ -239,7 +239,7 @@ h2, h3, h4 { scroll-margin-top: 1rem; }
 <h4 id="goals_2">Goals</h4>
 <ul>
 <li><a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/November%2023?preview=Black%27s%20Fork%20slow%20%28Matt%20Flinner%20Tunes%20for%20Mandolin%29.mp3" target="_blank" rel="noopener">Black's Fork</a>: learned by ear, both parts; play along with the <a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/November%2023?preview=Black%27s%20Fork%20medium%20%28Matt%20Flinner%20Tunes%20for%20Mandolin%29.mp3" target="_blank" rel="noopener">medium track</a> by Thu</li>
-<li>~~Cripple Creek: A and B parts roughed in by ear~~ — done; now in Repertoire Review</li>
+<li><del>Cripple Creek: A and B parts roughed in by ear</del> — done; now in Repertoire Review</li>
 <li>Cumberland Gap (added Wed): A and B parts roughed in by ear — <a href="https://youtu.be/7AQXYXzjbwk" target="_blank" rel="noopener">recording</a> · <a href="https://www.pegheadnation.com/string-school/courses/the-advancing-mandolinist/cumberland-gap-part-1-part-melody/" target="_blank" rel="noopener">Peghead lesson</a> · <a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/November%2023?preview=AdvMandoCumberlandGap.pdf" target="_blank" rel="noopener">tab</a></li>
 <li><a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/November%2023?preview=1st%20Postion%20Major%20Triads%20All%20Keys.tef.pdf" target="_blank" rel="noopener">1st-position major triads</a>: all 12 keys over 3 sessions, then all 12 starting from the 3rd; log clean tempo</li>
 <li><a href="https://www.dropbox.com/home/Music%20Resources/Practice%20Plans/2026/November%2023?preview=WeeklyMandoWorkout_StringCrossings_CrossPicking.pdf" target="_blank" rel="noopener">String Crossings / Cross-Picking</a>, weeks 1 &amp; 4 only: log top clean BPM each session (baseline)</li>
@@ -497,6 +497,7 @@ h2, h3, h4 { scroll-margin-top: 1rem; }
       h += DATES[iso] ? `<a href="#${DATES[iso]}" class="${cls.trim()}">${d}</a>`
                       : `<span class="day${cls}">${d}</span>`;
     }
+    for (let i = lead + days; i < 42; i++) h += "<span>&nbsp;</span>";  // always 6 rows: fixed height
     el.innerHTML = h + "</div>";
   }
   el.addEventListener("click", e => {
@@ -529,6 +530,15 @@ h2, h3, h4 { scroll-margin-top: 1rem; }
     try { await navigator.clipboard.writeText(url); show("Link copied"); }
     catch { show("Link: " + url); }
   });
+  // Re-jump to a #target once layout is final (Firefox may scroll before scripts run)
+  const jump = () => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const t = id && document.getElementById(id);
+    if (t) t.scrollIntoView({ behavior: "instant", block: "start" });
+  };
+  if (location.hash) {
+    if (document.readyState === "complete") jump(); else window.addEventListener("load", jump);
+  }
 })();
 </script>
 </body>

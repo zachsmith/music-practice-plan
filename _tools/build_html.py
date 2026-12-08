@@ -17,6 +17,7 @@ md_text = open(src, encoding="utf-8").read()
 # Python-Markdown needs a blank line before a list that follows a paragraph line
 md_text = re.sub(r"(?m)^((?![-*] |\d+\. |\s).+)\n(?=(?:[-*] |\d+\. ))", r"\1\n\n", md_text)
 
+md_text = re.sub(r"~~(.+?)~~", r"<del>\1</del>", md_text)  # GFM strikethrough
 body = markdown.Markdown(extensions=["toc", "sane_lists"]).convert(md_text)
 # Give each day heading a date id (d-YYYY-MM-DD) and collect dates for the calendar
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
@@ -104,7 +105,7 @@ h2, h3, h4 {{ scroll-margin-top: 1rem; }}
   transition: opacity .2s; pointer-events: none; }}
 .toast.show {{ opacity: .92; }}
 .cal {{ width: 15.5rem; margin: 1.2rem 0 .5rem; padding: .6rem .7rem; border: 1px solid var(--rule);
-  border-radius: 8px; font-size: .85rem; background: var(--card); }}
+  border-radius: 8px; font-size: .85rem; background: var(--card); min-height: 16.1rem; }}
 .cal-head {{ display: flex; align-items: center; justify-content: space-between; margin-bottom: .4rem; }}
 .cal-head span {{ font-weight: 600; }}
 .cal button {{ background: none; border: 0; color: var(--muted); cursor: pointer; font: inherit;
@@ -152,6 +153,7 @@ h2, h3, h4 {{ scroll-margin-top: 1rem; }}
       h += DATES[iso] ? `<a href="#${{DATES[iso]}}" class="${{cls.trim()}}">${{d}}</a>`
                       : `<span class="day${{cls}}">${{d}}</span>`;
     }}
+    for (let i = lead + days; i < 42; i++) h += "<span>&nbsp;</span>";  // always 6 rows: fixed height
     el.innerHTML = h + "</div>";
   }}
   el.addEventListener("click", e => {{
@@ -184,6 +186,15 @@ h2, h3, h4 {{ scroll-margin-top: 1rem; }}
     try {{ await navigator.clipboard.writeText(url); show("Link copied"); }}
     catch {{ show("Link: " + url); }}
   }});
+  // Re-jump to a #target once layout is final (Firefox may scroll before scripts run)
+  const jump = () => {{
+    const id = decodeURIComponent(location.hash.slice(1));
+    const t = id && document.getElementById(id);
+    if (t) t.scrollIntoView({{ behavior: "instant", block: "start" }});
+  }};
+  if (location.hash) {{
+    if (document.readyState === "complete") jump(); else window.addEventListener("load", jump);
+  }}
 }})();
 </script>
 </body>
