@@ -22,18 +22,21 @@ body = markdown.Markdown(extensions=["toc", "sane_lists"]).convert(md_text)
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 dates = {}
 year = week_month = None
+def permalink(anchor):
+    return f'<a class="anchor" href="#{anchor}" aria-label="Link to this section">#</a>'
 def tag_heading(m):
     global year, week_month
     level, hid, text = m.group(1), m.group(2), m.group(3)
     if level == "2" and re.fullmatch(r"\d{4}", text.strip()):
         year = int(text.strip())
+        return f'<h2 id="{year}">{text}{permalink(str(year))}</h2>'
     elif level == "3":
         w = re.match(r"Week of (\w{3}) (\d{1,2})", text)
         if w and year:
             week_month = MONTHS.index(w.group(1)) + 1
             iso = f"{year}-{week_month:02d}-{int(w.group(2)):02d}"
             dates.setdefault(iso, "w-" + iso)
-            return f'<h3 id="w-{iso}">{text}</h3>'
+            return f'<h3 id="w-{iso}">{text}{permalink("w-" + iso)}</h3>'
     elif level == "4" and year:
         d = re.match(r"(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun) (\w{3}) (\d{1,2})\b", text)
         if d and d.group(1) in MONTHS:
@@ -92,7 +95,10 @@ code {{ font-size: .9em; background: var(--refl); padding: .05rem .3rem; border-
 del {{ color: var(--muted); }}
 .refl {{ background: var(--refl); border-radius: 8px; padding: .2rem 1rem .6rem; margin-top: 1.6rem; }}
 .refl h4 {{ margin-top: 1rem; border: 0; padding: 0; }}
-h3, h4 {{ scroll-margin-top: 1rem; }}
+h2, h3, h4 {{ scroll-margin-top: 1rem; }}
+.anchor {{ margin-left: .4rem; color: var(--muted); text-decoration: none; font-weight: 400; opacity: 0; }}
+h2:hover .anchor, h3:hover .anchor, .anchor:focus {{ opacity: 1; }}
+@media (hover: none) {{ .anchor {{ opacity: .4; }} }}
 .cal {{ width: 15.5rem; margin: 1.2rem 0 .5rem; padding: .6rem .7rem; border: 1px solid var(--rule);
   border-radius: 8px; font-size: .85rem; background: var(--card); }}
 .cal-head {{ display: flex; align-items: center; justify-content: space-between; margin-bottom: .4rem; }}
